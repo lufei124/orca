@@ -42,6 +42,7 @@ export function createGitHubApi(): WebGitHubApi {
         currentHeadOid: candidate.currentHeadOid ?? null,
         ...(reason ? { reason } : {}),
         ...(userRefresh === true ? { userRefresh: true } : {}),
+        ...(reason === 'manual' ? { wakeWslDistro: true } : {}),
         ...(acceptMergedFallbackPR ? { acceptMergedFallbackPR: true } : {})
       })
       return pr
